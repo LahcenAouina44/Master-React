@@ -1,0 +1,46 @@
+/* Header container */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    box-sizing: border-box;
+    height: 60px;
+}
+
+/* Left side (menu + logo) */
+.left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Menu button */
+.menuBtn {
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Logo / title */
+.logo {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Avatar */
+.avatar {
+    background-color: #f4f4f4;
+    color: #333;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 600;
+    cursor: default;
+}
