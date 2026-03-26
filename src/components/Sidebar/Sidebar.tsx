@@ -1,6 +1,6 @@
 import styles from './Sidebar.module.css';
+import type {Project} from "../../data/entitites/Project.ts";
 
-interface Project { id: string; name: string; color: string; }
 interface SidebarProps { projects: Project[]; isOpen: boolean; }
 
 export default function Sidebar({projects , isOpen} : SidebarProps) {

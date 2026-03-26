@@ -51,7 +51,9 @@ export default function MainContent({ columns: initialColumns }: MainContentProp
     async function HandleAddProject(name :string, color:string) {
         try {
             let projectsImplService : ProjectsImplService = new ProjectsImplService();
-            let newProject : string = await projectsImplService.create({name , color})
+            let newProject = await projectsImplService.create({name , color});
+            console.log(newProject.data);
+
         } catch (e) {
             console.log(e)
         }

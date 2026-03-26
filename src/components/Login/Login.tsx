@@ -3,7 +3,8 @@ import {useAuth} from "../../features/auth/AuthContext.tsx";
 import styles from './Login.module.css';
 import api from '../../config/api/axios.ts'
 import {useLocation, useNavigate} from "react-router-dom";
-import type {User} from "../../data/entitites/User.ts";
+import type {User} from "../../data/entitites/User.ts"
+
 export default function Login() {
     const { state, dispatch } = useAuth();
     const [email, setEmail] = useState('');

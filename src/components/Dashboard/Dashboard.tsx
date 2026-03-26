@@ -7,6 +7,7 @@ import Header from "../Header/Header.tsx";
 import Sidebar from "../Sidebar/Sidebar.tsx";
 import MainContent from "../MainContent/MainContent.tsx";
 import style from './Dashbord.module.css'
+import HeaderMUI from "../HeaderMUI/HeaderMUI.tsx";
 
 export default function Dashboard() {
     const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -38,7 +39,7 @@ export default function Dashboard() {
     if (loading) return <div>Chargement...</div>;
     return (
         <div className={style.page}>
-            <Header title="TaskFlow" onMenuClick={() => setSidebarOpen(p => !p)} />
+            <HeaderMUI title="TaskFlow" onMenuClick={() => setSidebarOpen(p => !p)} />
             <div className={style.container}>
                 <Sidebar projects={projects} isOpen={sidebarOpen} />
                 <MainContent columns={columns} />
