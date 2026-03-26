@@ -25,8 +25,8 @@ export default function Dashboard() {
                     columnsService.GetAll(),
                     projectsService.GetAll()
                 ]);
-                setProjects(ProjData);
-                setColumns(ColData);
+                setProjects(ProjData.data);
+                setColumns(ColData.data);
             } catch (error) {
                 console.error('Erreur:', error);
             } finally {

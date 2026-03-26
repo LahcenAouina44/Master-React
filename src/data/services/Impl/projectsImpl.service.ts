@@ -1,17 +1,16 @@
 import type {ProjectsInterface} from "../api/projects.interface.ts";
 import type {Project} from "../../entitites/Project.ts";
+import api from "../../../config/api/axios.ts";
+import type {AxiosResponse} from "axios";
 
 export class ProjectsImplService implements ProjectsInterface{
 
 
-    async GetAll(): Promise<Project[]> {
-        const response = await fetch('http://localhost:4000/projects');
-
-        if (!response.ok) {
-            throw new Error("Failed to fetch projects");
-        }
-        let data : Project[] = await response.json();
-        return data;
+    async GetAll() {
+        return api.get<Project[]>('/projects');
+    }
+    async create(newProject: Project): Promise<AxiosResponse<Project>>{
+        return api.post<Project>('/projects',newProject)
     }
 
 

@@ -1,25 +1,32 @@
-import { useState } from 'react';
+import {useLayoutEffect, useState} from 'react';
 import {useAuth} from "../../features/auth/AuthContext.tsx";
 import styles from './Login.module.css';
+import api from '../../config/api/axios.ts'
+import {useLocation, useNavigate} from "react-router-dom";
+import type {User} from "../../data/entitites/User.ts";
 export default function Login() {
     const { state, dispatch } = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const location = useLocation();
+    const navigate = useNavigate();
+    const from = (location.state as any)?.from || '/dashboard';
 
+    useLayoutEffect(() => {
+        if (state.user) navigate(from);
+    }, [state.user, navigate, from]);
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
         dispatch({ type: 'LOGIN_START' });
         try {
-            const res = await fetch(
-                `http://localhost:4000/users?email=${email}`
-            );
-            const users = await res.json();
-            if (users.length === 0 || users[0].password !== password) {
+            const res = await api.get<User[]>(`/users?email=${email}`)
+            const user = res.data[0];
+
+            if (user.password !== password) {
                 dispatch({ type: 'LOGIN_FAILURE', payload: 'Email ou mot de passe incorrect' });
                 return;
             }
-            const { password: _, ...user } = users[0];
             dispatch({ type: 'LOGIN_SUCCESS', payload: user });
         } catch {
             dispatch({ type: 'LOGIN_FAILURE', payload: 'Erreur de connexion au serveur' });

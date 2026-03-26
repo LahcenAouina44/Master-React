@@ -1,6 +1,8 @@
-import { useState } from "react";
+import {useState} from "react";
 import styles from "./MainContent.module.css";
-import Tooltip from "../Tooltip/Tootip.tsx";
+import * as React from "react";
+import ProjectForm from "../ProjectForm/ProjectForm.tsx";
+import {ProjectsImplService} from "../../data/services/Impl/projectsImpl.service.ts";
 
 interface Column {
     id: string;
@@ -16,7 +18,7 @@ export default function MainContent({ columns: initialColumns }: MainContentProp
     const [columns, setColumns] = useState<Column[]>(initialColumns);
     const [selectedTask, setSelectedTask] = useState<string | null>(null);
     const [sourceColumnId, setSourceColumnId] = useState<string | null>(null);
-
+    const [Loading, setLoading] = useState<boolean>(false);
     function handleDragStart(colId: string, task: string) {
         setSelectedTask(task);
         setSourceColumnId(colId);
@@ -29,7 +31,7 @@ export default function MainContent({ columns: initialColumns }: MainContentProp
         setColumns(prev =>
             prev.map(c => {
                 if (c.id === sourceColumnId) {
-                    return { ...c, tasks: c.tasks.filter(t => t !== selectedTask) };
+                    return { ...c};
                 }
                 if (c.id === targetColId) {
                     return { ...c, tasks: [...c.tasks, selectedTask] };
@@ -46,10 +48,24 @@ export default function MainContent({ columns: initialColumns }: MainContentProp
     function handleDragOver(e: React.DragEvent<HTMLDivElement>) {
         e.preventDefault();
     }
+    async function HandleAddProject(name :string, color:string) {
+        try {
+            let projectsImplService : ProjectsImplService = new ProjectsImplService();
+            let newProject : string = await projectsImplService.create({name , color})
+        } catch (e) {
+            console.log(e)
+        }
+    }
+    function handleCancelAddingProject(){
+        throw new Error("Not impl")
+
+    }
 
     return (
         <main className={styles.main}>
-            <Tooltip />
+            <ProjectForm onSubmit={HandleAddProject}
+                         onCancel={handleCancelAddingProject}
+                         submitLabel={Loading ? "Loading..." : "Add task"} />
             <div className={styles.board}>
                 {columns.map(col => (
                     <div
